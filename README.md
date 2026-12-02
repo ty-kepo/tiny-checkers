@@ -42,3 +42,15 @@ Bounty: [The strongest checkers engine in 4 KB of Python](https://make.fun/bount
 ## Grade locally
 
     node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
+
+## Version 5
+
+Version 5 rewrites time management around a deterministic global node
+pool for the whole trial (17M nodes, about 62% of the 360-second
+thinking budget at measured speed), with per-game carry-over and a
+hard per-move cap, so no game is ever lost on time. It adds futility
+pruning, models the 40-ply draw rule and the 400-ply cap inside the
+search, keeps history persistent with aging, and retunes the
+evaluation (king 170, split man/king mobility, runaway bonus, and a
+no-capture urgency term that pushes for progress before the draw rule
+bites). Local practice Elo 1235 over three trials, up from 1168.
