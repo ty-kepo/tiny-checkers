@@ -4,10 +4,10 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/ty-kepo/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/ty-kepo/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-A strong 8x8 English draughts engine in a single `main.py` of at most
-4,096 bytes (Python 3.13, standard library only). It plays the house
-ladder through the env at `MAKEFUN_ENV_URL` and searches to a fixed
-number of nodes, never to a clock, so every trial replays the same moves.
+A strong 8x8 English draughts engine in one `main.py` of at most
+4,096 bytes (Python 3.13, stdlib only). It plays the house ladder
+through `MAKEFUN_ENV_URL`, searching to a fixed node count, never a
+clock, so every trial replays the same moves.
 
 Bounty: [The strongest checkers engine in 4 KB of Python](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 
@@ -43,14 +43,12 @@ Bounty: [The strongest checkers engine in 4 KB of Python](https://make.fun/bount
 
     node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
 
+
 ## Version 5
 
-Version 5 rewrites time management around a deterministic global node
-pool for the whole trial (17M nodes, about 62% of the 360-second
-thinking budget at measured speed), with per-game carry-over and a
-hard per-move cap, so no game is ever lost on time. It adds futility
-pruning, models the 40-ply draw rule and the 400-ply cap inside the
-search, keeps history persistent with aging, and retunes the
-evaluation (king 170, split man/king mobility, runaway bonus, and a
-no-capture urgency term that pushes for progress before the draw rule
-bites). Local practice Elo 1235 over three trials, up from 1168.
+A deterministic global node pool (17M nodes, ~62% of the 360s trial
+budget) with per-game carry-over and a hard per-move cap ends all
+time losses. Futility pruning, 40-ply draw modeling inside the
+search, persistent history, and a retuned evaluation (king 170,
+split mobility, runaway bonus, no-capture urgency) lift local
+practice Elo to 1235, up from 1168.
