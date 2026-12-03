@@ -44,11 +44,11 @@ Bounty: [The strongest checkers engine in 4 KB of Python](https://make.fun/bount
     node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
 
 
-## Version 5
+## Version 6
 
-A deterministic global node pool (17M nodes, ~62% of the 360s trial
-budget) with per-game carry-over and a hard per-move cap ends all
-time losses. Futility pruning, 40-ply draw modeling inside the
-search, persistent history, and a retuned evaluation (king 170,
-split mobility, runaway bonus, no-capture urgency) lift local
-practice Elo to 1235, up from 1168.
+Ablation-tuned search and evaluation on a faster move generator:
+king 210, king mobility 5, a back-rank guard bonus, futility
+margin 40, history malus, depth-preferred transposition-table
+replacement, and a 22M node pool with a 200k per-move cap. Local
+practice Elo 1314 (22M pool; 1346 at 17M), up from 1235 in v5;
+the nodes-32k house level now loses 8 games to 2.
